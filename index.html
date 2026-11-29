@@ -7,8 +7,18 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
-  <script src="portrait-data.js"></script>
-  <script src="wallpaper.js"></script>
+  <canvas id="portrait" aria-label="Living ASCII Portrait"></canvas>
+
+  <div class="toolbar">
+    <span class="title">Living ASCII Portrait</span>
+    <div class="controls">
+      <button id="photo1Btn" type="button">Photo 1</button>
+      <button id="photo2Btn" type="button" class="active">Photo 2</button>
+      <label class="uploadBtn" for="uploadInput">Upload Photo</label>
+      <input id="uploadInput" type="file" accept="image/*" hidden />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>

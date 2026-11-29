@@ -12,13 +12,78 @@ html, body {
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-#wallpaper {
+#portrait {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   display: block;
   background-color: #000000;
+}
+
+.toolbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.toolbar .title {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.toolbar .controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.toolbar button,
+.toolbar .uploadBtn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.toolbar button:hover,
+.toolbar .uploadBtn:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.toolbar button.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .toolbar .title {
+    display: none;
+  }
+  .toolbar {
+    justify-content: center;
+  }
 }
